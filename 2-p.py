@@ -3,31 +3,24 @@ import pandas as pd
 from scipy.optimize import least_squares
 
 
-# 3-P MODEL
-
+# 2-P MODEL
 
 # add paths
-input_excel =    r""   
-sheet_name = ""
-output_excel = r""
-residual_excel = r""
+input_excel =  r"mmps_wide_monotonic_filt_3h.xlsx"     
+sheet_name = "Sheet1"
+output_excel = r"output_2p.xlsx"
+residual_excel = r"residuals_2p.xlsx"
 
 
-def unified_model(x, t):
+def twop_model(x, t):
     W = x[0]
     CP = x[1]
     return W/t + CP
 
 
-
 def residuals(x, t, y):
-    return unified_model(x, t) - y
+    return twop_model(x, t) - y
 
-
-def r2(y, yfit):
-    ss_res = np.sum((y-yfit)**2)
-    ss_tot = np.sum((y-np.mean(y))**2)
-    return 1 - ss_res/ss_tot
 
 def aic(y, yfit, k):
     n = len(y)
@@ -37,23 +30,21 @@ def aic(y, yfit, k):
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
 
-t_all = pd.to_numeric(df.iloc[:,0],errors="coerce")
+t_all = pd.to_numeric(df.iloc[:,0], errors="coerce")
 
 summary_rows = []
 correlation_sheets = {}
 
 #filter durations included
+time_values = [180, 270, 400, 600, 900]
+time_values = [180, 260, 385, 560, 840, 1200]    #either up to 15 or 20 min
 
-time_values = [1, 2, 3, 5, 7, 11, 16, 25, 37, 55, 83, 125, 190, 280, 420, 630, 960, 1440, 2160, 3240, 4800, 7200, 10800]
 
 residual_df = {"time": time_values}
 
 for subject in df.columns[1:]: 
 
     P_all = pd.to_numeric(df[subject], errors="coerce").values
-
-    mask_t = (np.isfinite(t_all) & np.isfinite(P_all) & (t_all > 0))
-
 
     mask_t = t_all[t_all.isin(time_values)].index  
 
@@ -67,7 +58,7 @@ for subject in df.columns[1:]:
 
         x_opt = res.x
 
-        P_fit_t = unified_model(x_opt, t)
+        P_fit_t = twop_model(x_opt, t)
 
         residual_values = np.full(len(time_values), np.nan)
 
@@ -97,8 +88,6 @@ for subject in df.columns[1:]:
 
         corr = cov / np.outer(se, se)
 
-        R2 = r2(P_t, P_fit_t)
-
         AIC = aic(P_t, P_fit_t, k=p)
 
         RMSE = np.sqrt(np.mean((P_t-P_fit_t)**2))
@@ -113,7 +102,6 @@ for subject in df.columns[1:]:
             "CP": CP,
             "SE_W": se[0],
             "SE_CP": se[1],
-            "R2": R2,
             "AIC": AIC,
 
             "RMSE": RMSE,
@@ -157,7 +145,7 @@ with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
 with pd.ExcelWriter(residual_excel, engine="openpyxl") as writer:
     residual_df.to_excel(writer, index=False)
 
-   for subject, corr_df in correlation_sheets.items():
+for subject, corr_df in correlation_sheets.items():
         sheet = (str(subject)[:26]+ "_corr")
         corr_df.to_excel(writer,sheet_name=sheet)
 
