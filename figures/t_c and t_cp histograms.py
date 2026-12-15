@@ -3,6 +3,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 
+'''
+Figure - t_c and t_{CP} distributions
+'''
+
 
 df = pd.read_excel(r"3_double all_.xlsx")   # read double-hyperbolic results .xlsx 
 
