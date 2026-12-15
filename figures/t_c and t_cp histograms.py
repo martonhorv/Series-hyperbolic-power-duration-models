@@ -43,7 +43,7 @@ for row in df.itertuples(index=False):
 
     t_CP = (row.tau1*((row.Pan-row.CP))+np.sqrt(row.tau1**2*((row.Pan-row.CP))**2+4*row.tau1*row.tau2*row.Pan*row.CP))/(2*row.CP)
 
-    # relative contributions
+    # collecting relative contributions of P_{fast}(t) and P_{slow}(t)
     Pan = (row.Pan / (1+t_CP/row.tau1)) / (row.Pan / (1+t_CP/row.tau1) + row.CP / (1+t_CP/row.tau2))
 
     CP = (row.CP / (1+t_CP/row.tau2)) / (row.Pan / (1+t_CP/row.tau1) + row.CP / (1+t_CP/row.tau2))
