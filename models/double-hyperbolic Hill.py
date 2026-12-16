@@ -48,8 +48,8 @@ time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 108
 residual_df = {"time": time_values}
 
 
-# double-hyperbolic fit results as input for intitial parameter estimates
-df_x0 = pd.read_excel(r"C:\Users\canoe\OneDrive\Asztali gép\Final\small dataset\final\test\double hyperbolic.xlsx")    
+# double-hyperbolic fit results as input for initial parameter estimates
+df_x0 = pd.read_excel(r"double hyperbolic.xlsx")    
 
 subject_col = df_x0.columns[0]
 
