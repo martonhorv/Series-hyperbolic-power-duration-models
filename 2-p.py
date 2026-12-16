@@ -17,15 +17,8 @@ def twop_model(x, t):
     CP = x[1]
     return W/t + CP
 
-
 def residuals(x, t, y):
     return twop_model(x, t) - y
-
-
-def aic(y, yfit, k):
-    n = len(y)
-    rss = np.sum((y-yfit)**2)
-    return n*np.log(rss/n) + 2*k
 
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
@@ -80,15 +73,12 @@ for subject in df.columns[1:]:
         JTJ = J.T @ J
 
         rank = np.linalg.matrix_rank(J)
-        cond = np.linalg.cond(J)
 
         cov = sigma2 * np.linalg.pinv(JTJ)
 
         se = np.sqrt(np.diag(cov))
 
         corr = cov / np.outer(se, se)
-
-        AIC = aic(P_t, P_fit_t, k=p)
 
         RMSE = np.sqrt(np.mean((P_t-P_fit_t)**2))
         MAE = np.mean(np.abs(P_t - P_fit_t))
@@ -97,12 +87,10 @@ for subject in df.columns[1:]:
 
         summary_rows.append({
             "Subject": subject,
-            "1-s power": max(P_t),
             "W'": W,
             "CP": CP,
             "SE_W": se[0],
             "SE_CP": se[1],
-            "AIC": AIC,
 
             "RMSE": RMSE,
             "MAE": MAE,
@@ -110,7 +98,6 @@ for subject in df.columns[1:]:
             "MARE": MARE,
 
             "Rank": rank,
-            "Condition": cond,
             "Max correlation":np.max(np.abs(corr[np.triu_indices(p,1)])),
         })
 
