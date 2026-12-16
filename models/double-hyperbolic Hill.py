@@ -3,13 +3,13 @@ import pandas as pd
 from scipy.optimize import least_squares
 
 
-# Double-hperbolic model with Hill coefficients
+# Double-hyperbolic model with Hill coefficients
 
-
-input_excel =    r"C:\Users\canoe\Downloads\mmps_wide_monotonic_filt_3h.xlsx"   # r"C:\Users\canoe\Downloads\MMPsmale.xlsx"  #   
+# add paths
+input_excel =  r"mmp_profiles.xlsx"     
 sheet_name = "Sheet1"
-output_excel = r"C:\Users\canoe\OneDrive\Asztali gép\Final\small dataset\final\test\double Hill.xlsx"
-residual_excel = r"C:\Users\canoe\OneDrive\Asztali gép\Final\small dataset\final\test\r_double Hill.xlsx"
+output_excel = r"output.xlsx"
+residual_excel = r"residuals.xlsx"
 
 
 def double_Hill_model(x, t):
@@ -31,7 +31,6 @@ def double_Hill_model(x, t):
 
 def residuals(x, t, y):
     return double_Hill_model(x, t) - y
-
 
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
