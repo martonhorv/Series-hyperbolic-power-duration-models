@@ -29,16 +29,14 @@ def residuals(x, t, y):
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
 
-t_all = pd.to_numeric(df.iloc[:,0],errors="coerce")
+t_all = df["time"]
 
 summary_rows = []
 correlation_sheets = {}
 
 
 # filter included durations 
-
 time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 10800]
-
 
 mask_t = t_all[t_all.isin(time_values)].index 
 
@@ -48,9 +46,9 @@ residual_df = {"time": time_values}
 
 for subject in df.columns[1:]: 
 
-    P_all = pd.to_numeric(df[subject], errors="coerce").values
+    P_all = df[subject]
 
-    mask_t = t_all[t_all.isin(time_values)].index       # indices of included durations
+    mask_t = t_all[t_all.isin(time_values)].index  
 
     t = t_all[mask_t]
     P_t = P_all[mask_t]
