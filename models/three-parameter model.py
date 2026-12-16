@@ -6,10 +6,10 @@ from scipy.optimize import least_squares
 # 3-P MODEL
 
 # add paths
-input_excel =  r"mmps_wide_monotonic_filt_3h.xlsx"     
+input_excel =  r"mmp_profiles.xlsx"     
 sheet_name = "Sheet1"
-output_excel = r"output_2p.xlsx"
-residual_excel = r"residuals_2p.xlsx"
+output_excel = r"output.xlsx"
+residual_excel = r"residuals.xlsx"
 
 
 
@@ -36,22 +36,14 @@ correlation_sheets = {}
 
 
 # filter included durations 
-time_values = [1, 2, 3, 5, 7, 11, 16, 25, 37, 55, 83, 125, 190, 280, 420, 630, 960, 1440, 2160, 3240, 4800, 7200, 10800]
-
-time_values = [1, 2, 3, 4, 5, 6, 7, 9, 11, 14, 17, 22, 27, 34, 43, 53, 66, 83, 104, 130, 160, 200, 255, 320, 395, 495, 600, 780, 960, 1200, 1500, 1860, 2340, 2940, 3660, 4620, 5760, 7200, 10800]
 
 time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 10800]
 
 
 mask_t = t_all[t_all.isin(time_values)].index 
 
-print(mask_t)
-
-#time_values=t_all
-
 
 residual_df = {"time": time_values}
-
 
 
 for subject in df.columns[1:]: 
@@ -60,10 +52,8 @@ for subject in df.columns[1:]:
 
     mask_t = t_all[t_all.isin(time_values)].index       # indices of included durations
 
-
     t = t_all[mask_t]
     P_t = P_all[mask_t]
-
 
     try:
         
