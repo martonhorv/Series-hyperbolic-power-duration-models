@@ -1,6 +1,6 @@
 def double_Hill_model(x, t):
 
-    '''
+    """
     Double-hyperbolic power-duration model with Hill coefficients
     
     ---------
