@@ -12,11 +12,15 @@ Relaxing the assumption of a non-zero power asymptote improves model fit to powe
 | Model | Equation | Implementation |
 |:------|:---------|:-----------|
 | Three-parameter model | $P(t)=\frac{P_{an}}{1+t/\tau}+CP=\frac{W'}{t+\tau}+CP$ | `src/models/three-parameter model func.py` |
-| Three-parameter model with Hill coeff. |  | |
-| Double hyperbolic |  | |
+| Three-parameter model with Hill coefficient |  |`src/models/three-parameter model with Hill func.py` |
+| Double-hyperbolic model|  | `src/models/double-hyperbolic model func.py` |
+| Double-hyperbolic model with Hill coefficients |  | `src/models/double-hyperbolic model with Hill func.py` |
+| Triple-hyperbolic model |  | `src/models/triple-hyperbolic model func.py` |
+| Triple-hyperbolic model with Hill coefficients |  | `src/models/triple-hyperbolic model with Hill func.py` |
 
-The Hill coefficient (abbreviated above as 'coeff.')
-For more information, see e.g., [1-3]. 
+
+The Hill coefficient refers to the exponent in the concentration-response model developed by Archibald Vivian Hill in 1910 [1].
+For detailed insights, see e.g., [2-4]. 
 
 For details on model derivation and evaluation, see the manuscript. All model functions are available in `src/models/`. Workflow implementations are available in `scripts/model fitting` for each model.
 
@@ -57,9 +61,13 @@ See the [LICENSE](LICENSE) file for details.
 
 <h3>References</h3>
 
-[1] Gesztelyi, Rudolf, et al. "The Hill equation and the origin of quantitative pharmacology." Archive for history of exact sciences 66.4 (2012): 427-438.
-[2] Frank, Steven A. "Input-output relations in biological systems: measurement, information and the Hill equation." Biology direct 8.1 (2013): 31.
-[3] Zhang, Qiang, Sudin Bhattacharya, and Melvin E. Andersen. "Ultrasensitive response motifs: basic amplifiers in molecular signalling networks." Open biology 3.4 (2013): 130031.
+[1] Hill, Archibald Vivian. "The possible effects of the aggregation of the molecules of hemoglobin on its dissociation curves." j. physiol. 40 (1910): iv-vii.
+
+[2] Gesztelyi, Rudolf, et al. "The Hill equation and the origin of quantitative pharmacology." Archive for history of exact sciences 66.4 (2012): 427-438.
+
+[3] Frank, Steven A. "Input-output relations in biological systems: measurement, information and the Hill equation." Biology direct 8.1 (2013): 31.
+
+[4] Zhang, Qiang, Sudin Bhattacharya, and Melvin E. Andersen. "Ultrasensitive response motifs: basic amplifiers in molecular signalling networks." Open biology 3.4 (2013): 130031.
 
 
 
