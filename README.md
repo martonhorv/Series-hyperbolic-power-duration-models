@@ -1,20 +1,47 @@
 <h2>The power-duration relationship as the aggregate of hyperbolic and sigmoidal components</h2>
 
-The shared code belongs to the research paper "A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote".
-In this paper, we argue that power-duration relationship modeling is ineffective using asymptotic models 
+The shared code belongs to the research paper **"A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote"**.
+In this paper, we argue that power-duration models with non-zero power asymptotes provide limited local approximations to the power-duration relationship, becoming inaccurate over longer duration windows. We show that the power-duration relationship is better described as the superposition of hyperbolas, using the double-hyperbolic power-duration model. Furthermore, we derive a generalized formula representing a family of smooth power-duration models. Notably, we evaluate higher-order power-duration models with increased complexity through additional timescales (i.e., the triple-hyperbolic model) and by modifying the functional form of the underlying components (i.e., double- and triple-hyperbolic models with Hill coefficients). 
+
+<h3>Main findings</h3>
+---
+
+Relaxing the assumption of a non-zero power asymptote improves model fit to power-duration observations, while providing a mathematical description more consistent with our current understanding of physiology. With only four parameters, the double-hyperbolic model offered the most favorable balance between model fit and complexity among the evaluated smooth power-duration models. Moreover, it allowed *critical power* to be interpreted as a nominal fresh-state capacity rather than a constant power asymptote, thereby providing a finite time-to-exhaustion at nominal critical power. Although introducing Hill coefficients further improved in-sample fit, the associated loss of physiological interpretability limits the practical usefulness of these parameters. Furthermore, unique information in power-duration data, spanning durations from 1 s to 3 h, did not support introducing timescales beyond two.
+
+<h3>Evaluated power-duration models</h3>
+
+table
+
+For details on model derivation and evaluation, see the manuscript. All model functions are available in `src/models/`. Workflow implementations are available in `scripts/model fitting` for each model.
 
 <h3>Requirements</h3>
 
-All code was written in Python (3.12) and run using the following libraries: matplotlib (3.10.3), numpy (2.3.5), pandas (2.3.3), pathlib (1.0.1), scipy (1.16.3), and seaborn (0.13.2).
+All code for model fitting and visualisations was written using Python (version 3.12). The following libraries were used: matplotlib (3.10.3), numpy (2.3.5), pandas (2.3.3), pathlib (1.0.1), scipy (1.16.3), and seaborn (0.13.2).
 
 <h3>Structure</h3>
 
+table on structure
+
+<h3>Data</h3>
+
+Description of the datasets, their sources, preprocessing, and availability.
+
 <h3>Authors</h3>
 
-The authors of the research paper are Marton Horvath and Dan Kuylenstierna. MH performed the coding and created this repository. Power-duration models included in this repository were jointly developed by MH and DK.
+The authors of the research paper are Marton Horvath and Dan Kuylenstierna. MH performed the coding and created this repository. MH and DK jointly developed the power-duration models included in this repository and also wrote the final version of the manuscript.
+
+Marton Horvath is affiliated with the Department of Health Sciences, Mid Sweden University.
+Dan Kuylenstierna is affiliated with the Department of Microtechnology and Nanoscience, Chalmers University of Technology.
 
 <h3>Citation</h3>
 
+
+
 <h3>License</h3>
+
+This project is distributed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
+
+
 
 
