@@ -26,11 +26,19 @@ All code for model fitting and visualisations was written using Python (version 
 
 <h3>Structure</h3>
 
-table on structure
+| Folder | Description |
+|:------|:---------|
+| `data` | Includes an .xlsx file with datasets used for model evaluation at the selected extraction rate|
+| `figures/main` | Contains figures presented in the main body of the manuscript, including figures in the *Theory development* and *Results* sections |
+| `figures/additional` | Contains figures generated during additional analyses | 
+| `results` | Includes the outputs from `scripts/model fitting` for each model |
+| `scripts/model fitting` | Complete workflows for fitting each evaluated power-duration model |
+| `scripts/visuals`| Code used for generating figures |
+| `src/models` | Contains functions for each model only |
 
 <h3>Data</h3>
 
-Description of the datasets, their sources, preprocessing, and availability.
+Description of the datasets, their sources, and availability. GoldenCheetah git reference, acknowledgement and citation, url to the repo
 
 <h3>Authors</h3>
 
