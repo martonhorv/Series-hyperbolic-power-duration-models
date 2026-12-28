@@ -13,10 +13,10 @@ Relaxing the assumption of a non-zero power asymptote improves model fit to powe
 |:------|:---------|:-----------|
 | Three-parameter model | $P(t)=\frac{P_{an}}{1+t/\tau}+CP=\frac{W'}{t+\tau}+CP$ | `src/models/three-parameter model func.py` |
 | Three-parameter model with Hill coefficient | $P(t)=\frac{P_{an}}{1+(t/\tau)^{n}}+CP$ |`src/models/three-parameter model with Hill func.py` |
-| Double-hyperbolic model| $\frac{P_{1}}{1+t/\tau_1}+\frac{P_{2}}{1+t/\tau_2}$ | `src/models/double-hyperbolic model func.py` |
-| Double-hyperbolic model with Hill coefficients | $\frac{P_{1}}{1+(t/\tau_1)^{n_1}}+\frac{P_{2}}{1+(t/\tau_2)^{n_2}}$ | `src/models/double-hyperbolic model with Hill func.py` |
-| Triple-hyperbolic model | $\frac{P_{1}}{1+t/\tau_1}+\frac{P_{2}}{1+t/\tau_2}+\frac{P_3}{1+t/\tau_3}$ | `src/models/triple-hyperbolic model func.py` |
-| Triple-hyperbolic model with Hill coefficients | $\frac{P_{1}}{1+(t/\tau_1)^{n_1}}+\frac{P_{2}}{1+(t/\tau_2)^{n_2}}+\frac{P_{3}}{1+(t/\tau_3)^{n_3}}$ | `src/models/triple-hyperbolic model with Hill func.py` |
+| Double-hyperbolic model| $P(t)=\frac{P_{1}}{1+t/\tau_1}+\frac{P_{2}}{1+t/\tau_2}$ | `src/models/double-hyperbolic model func.py` |
+| Double-hyperbolic model with Hill coefficients | $P(t)=\frac{P_{1}}{1+(t/\tau_1)^{n_1}}+\frac{P_{2}}{1+(t/\tau_2)^{n_2}}$ | `src/models/double-hyperbolic model with Hill func.py` |
+| Triple-hyperbolic model | $P(t)=\frac{P_{1}}{1+t/\tau_1}+\frac{P_{2}}{1+t/\tau_2}+\frac{P_3}{1+t/\tau_3}$ | `src/models/triple-hyperbolic model func.py` |
+| Triple-hyperbolic model with Hill coefficients | $P(t)=\frac{P_{1}}{1+(t/\tau_1)^{n_1}}+\frac{P_{2}}{1+(t/\tau_2)^{n_2}}+\frac{P_{3}}{1+(t/\tau_3)^{n_3}}$ | `src/models/triple-hyperbolic model with Hill func.py` |
 
 
 The Hill coefficient refers to the exponent in the concentration-response model developed by Archibald Vivian Hill in 1910 [1].
