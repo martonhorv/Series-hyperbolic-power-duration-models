@@ -4,13 +4,19 @@ The shared code belongs to the research paper **"A smooth four-parameter powerâ€
 In this paper, we argue that power-duration models with non-zero power asymptotes provide limited local approximations to the power-duration relationship, becoming inaccurate over longer duration windows. We show that the power-duration relationship is better described as the superposition of hyperbolas, using the double-hyperbolic power-duration model. Furthermore, we derive a generalized formula representing a family of smooth power-duration models. Notably, we evaluate higher-order power-duration models with increased complexity through additional timescales (i.e., the triple-hyperbolic model) and by modifying the functional form of the underlying components (i.e., double- and triple-hyperbolic models with Hill coefficients). 
 
 <h3>Main findings</h3>
----
 
 Relaxing the assumption of a non-zero power asymptote improves model fit to power-duration observations, while providing a mathematical description more consistent with our current understanding of physiology. With only four parameters, the double-hyperbolic model offered the most favorable balance between model fit and complexity among the evaluated smooth power-duration models. Moreover, it allowed *critical power* to be interpreted as a nominal fresh-state capacity rather than a constant power asymptote, thereby providing a finite time-to-exhaustion at nominal critical power. Although introducing Hill coefficients further improved in-sample fit, the associated loss of physiological interpretability limits the practical usefulness of these parameters. Furthermore, unique information in power-duration data, spanning durations from 1 s to 3 h, did not support introducing timescales beyond two.
 
 <h3>Evaluated power-duration models</h3>
 
-table
+| Model | Equation | Implementation |
+|:------|:---------|:-----------|
+| Three-parameter model | $P(t)=\frac{P_{an}}{1+t/\tau}+CP=\frac{W'}{t+\tau}+CP$ | `src/models/three-parameter model func.py` |
+| Three-parameter model with Hill coeff. |  | |
+| Double hyperbolic |  | |
+
+The Hill coefficient (abbreviated above as 'coeff.')
+For more information, see e.g., [1-3]. 
 
 For details on model derivation and evaluation, see the manuscript. All model functions are available in `src/models/`. Workflow implementations are available in `scripts/model fitting` for each model.
 
@@ -36,12 +42,16 @@ Dan Kuylenstierna is affiliated with the Department of Microtechnology and Nanos
 <h3>Citation</h3>
 
 
-
 <h3>License</h3>
 
 This project is distributed under the MIT License.
 See the [LICENSE](LICENSE) file for details.
 
+<h3>References</h3>
+
+[1] Gesztelyi, Rudolf, et al. "The Hill equation and the origin of quantitative pharmacology." Archive for history of exact sciences 66.4 (2012): 427-438.
+[2] Frank, Steven A. "Input-output relations in biological systems: measurement, information and the Hill equation." Biology direct 8.1 (2013): 31.
+[3] Zhang, Qiang, Sudin Bhattacharya, and Melvin E. Andersen. "Ultrasensitive response motifs: basic amplifiers in molecular signalling networks." Open biology 3.4 (2013): 130031.
 
 
 
