@@ -1,11 +1,11 @@
-<h2>The power-duration relationship as the aggregate of hyperbolic and sigmoidal components</h2>
+<h2>Modeling the power-duration relationship as the aggregate of hyperbolic and sigmoidal components</h2>
 
-The shared code belongs to the research paper **"A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote"**.
-In this paper, we argue that power-duration models with non-zero power asymptotes provide limited local approximations to the power-duration relationship, becoming inaccurate over longer duration windows. We show that the power-duration relationship is better described as the superposition of hyperbolas, using the double-hyperbolic power-duration model. Furthermore, we derive a generalized formula representing a family of smooth power-duration models. Notably, we evaluate higher-order power-duration models with increased complexity through additional timescales (i.e., the triple-hyperbolic model) and by modifying the functional form of the underlying components (i.e., double- and triple-hyperbolic models with Hill coefficients). 
+The shared code belongs to the research paper *"A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote"*.
+In this paper, we argue that power-duration models with non-zero power asymptotes provide limited local approximations to the power-duration relationship, becoming inaccurate over longer duration windows. We show that the power-duration relationship is better described as the superposition of hyperbolas, especially using the double-hyperbolic power-duration model. Furthermore, we derive a generalized formula representing a family of smooth power-duration models. Notably, we evaluate higher-order power-duration models with increased complexity through additional timescales (i.e., the triple-hyperbolic model) and by modifying the functional form of the underlying components (i.e., double- and triple-hyperbolic models with Hill coefficients). 
 
 <h3>Main findings</h3>
 
-Relaxing the assumption of a non-zero power asymptote improves model fit to power-duration observations, while providing a mathematical description more consistent with our current understanding of physiology. With only four parameters, the double-hyperbolic model offered the most favorable balance between model fit and complexity among the evaluated smooth power-duration models. Moreover, it allowed *critical power* to be interpreted as a nominal fresh-state capacity rather than a constant power asymptote, thereby providing a finite time-to-exhaustion at nominal critical power. Although introducing Hill coefficients further improved in-sample fit, the associated loss of physiological interpretability limits the practical usefulness of these parameters. Furthermore, unique information in power-duration data, spanning durations from 1 s to 3 h, did not support introducing timescales beyond two.
+Relaxing the assumption of a non-zero power asymptote improves model fit to power-duration observations, while providing a mathematical description more consistent with our current understanding of physiology. With only four parameters, the double-hyperbolic model offered the most favorable balance between model fit and complexity among the evaluated smooth power-duration models. Moreover, it allowed *critical power* ($CP$) to be interpreted as a nominal fresh-state capacity rather than a constant power asymptote, thereby providing a finite time-to-exhaustion at the nominal critical power ($t_{CP}). Although introducing Hill coefficients further improved in-sample fit, the associated loss of physiological interpretability limits the practical usefulness of these parameters. Furthermore, unique information in power-duration data, spanning durations from 1 s to 3 h, did not support introducing timescales beyond two.
 
 <h3>Evaluated power-duration models</h3>
 
@@ -32,7 +32,7 @@ All code for model fitting and visualisations was written using Python (version 
 
 | Folder | Description |
 |:------|:---------|
-| `data` | Includes an .xlsx file with datasets used for model evaluation at the selected extraction rate|
+| `data` | Includes an .xlsx file with datasets used for model evaluation at the selected extraction rate (see the manuscript)|
 | `figures/main` | Contains figures presented in the main body of the manuscript, including figures in the *Theory development* and *Results* sections |
 | `figures/additional` | Contains figures generated during additional analyses | 
 | `results` | Includes the outputs from `scripts/model fitting` for each model |
@@ -51,12 +51,11 @@ The authors of the research paper are [Marton Horvath](https://www.miun.se/en/pe
 
 <h3>Citation</h3>
 
-Horvath, Marton and Dan, Kuylenstierna. "A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote." *In review* (2026)
+Marton, Horvath and Dan, Kuylenstierna. "A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote." *In review* (2026)
 
 <h3>License</h3>
 
-This project is distributed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
+This project is shared under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 <h3>References</h3>
 
