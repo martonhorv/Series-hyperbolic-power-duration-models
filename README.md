@@ -68,7 +68,7 @@ Marton, Horvath and Dan, Kuylenstierna. "A smooth four-parameter power–duratio
 
 <h3>License</h3>
 
-This project is shared under the MIT License. See the [LICENSE](LICENSE) file for details.
+Software is shared under the MIT License. See the [LICENSE](LICENSE) file for details. Content of the research paper, including figures, as well as the presented theoretical framework and findings, is under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) license.
 
 <h3>References</h3>
 
