@@ -19,7 +19,7 @@ Relaxing the assumption of a non-zero power asymptote improves model fit to powe
 | Triple-hyperbolic model with Hill coefficients | $P(t)=\frac{P_{1}}{1+(t/\tau_1)^{n_1}}+\frac{P_{2}}{1+(t/\tau_2)^{n_2}}+\frac{P_{3}}{1+(t/\tau_3)^{n_3}}$ | `src/models/triple-hyperbolic model with Hill func.py` |
 
 
-The Hill coefficient refers to the exponent in the concentration-response model developed by Archibald Vivian Hill in 1910 [1].
+The Hill coefficient ($n_i$) refers to the exponent in the concentration-response model developed by Archibald Vivian Hill in 1910 [1].
 For detailed insights, see e.g., [2-4]. 
 
 For details on model derivation and evaluation, see the manuscript. All model functions are available in `src/models/`. Workflow implementations are available in `scripts/model fitting` for each model.
@@ -42,17 +42,16 @@ All code for model fitting and visualisations was written using Python (version 
 
 <h3>Data</h3>
 
-Description of the datasets, their sources, and availability. GoldenCheetah git reference, acknowledgement and citation, url to the repo
+In this project, we utilized data from an open repository of cycling power data [GoldenCheetah OpenData Project](https://osf.io/6hfpz/overview), collected from users of the sports performance analysis software [GoldenCheetah](https://github.com/goldencheetah/goldencheetah) with their permission [5]. For more details on data processing, see the manuscript.
+
 
 <h3>Authors</h3>
 
-The authors of the research paper are Marton Horvath and Dan Kuylenstierna. MH performed the coding and created this repository. MH and DK jointly developed the power-duration models included in this repository and also wrote the final version of the manuscript.
-
-Marton Horvath is affiliated with the Department of Health Sciences, Mid Sweden University.
-Dan Kuylenstierna is affiliated with the Department of Microtechnology and Nanoscience, Chalmers University of Technology.
+The authors of the research paper are [Marton Horvath](https://www.miun.se/en/personnel/h/martonhorvath/) and [Dan Kuylenstierna](https://www.chalmers.se/personer/danku/). MH performed the coding and created this repository. MH and DK jointly developed the power-duration models included in this repository and also wrote the final version of the manuscript.
 
 <h3>Citation</h3>
 
+Horvath, Marton and Dan, Kuylenstierna. "A smooth four-parameter power–duration model describing performance decline beyond the critical power asymptote." *In review* (2026)
 
 <h3>License</h3>
 
@@ -68,6 +67,8 @@ See the [LICENSE](LICENSE) file for details.
 [3] Frank, Steven A. "Input-output relations in biological systems: measurement, information and the Hill equation." Biology direct 8.1 (2013): 31.
 
 [4] Zhang, Qiang, Sudin Bhattacharya, and Melvin E. Andersen. "Ultrasensitive response motifs: basic amplifiers in molecular signalling networks." Open biology 3.4 (2013): 130031.
+
+[5] Liversedge, M. (2021, December 24). GoldenCheetah OpenData Project. https://doi.org/10.17605/OSF.IO/6HFPZ
 
 
 
