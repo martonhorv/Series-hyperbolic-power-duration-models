@@ -24,6 +24,19 @@ For detailed insights, see e.g., [2-4].
 
 For details on model derivation and evaluation, see the manuscript. All model functions are available in `src/models/`. Workflow implementations are available in `scripts/model fitting` for each model.
 
+<h3>Novel features</h3>
+
+Describing the power-duration relationship as an aggregate of hyperbolic processes allows analytical derivation of key features, such as time-to-exhaustion at the nominal critical power ($t_{CP}$), the crossover duration ($t_c$), and the crossover power ($P_c$). 
+
+| Formula | Interpretation |
+|:---------|:-----------|
+| $t_{CP}=\frac{\tau_1(r-1)+\sqrt{\tau_1^2(r-1)^2+4\tau_1\tau_2r}}{2}$ | Time-to-exhaustion at the nominal critical power | 
+| $t_c=\frac{W'_1\tau_2-W'_2\tau_1}{W'_2-W'_1}$ | Crossover duration: the duration where the contributions of the two hyperbolas are equal | 
+| $P_c=2\frac{W'_2-W'_1}{\tau_2-\tau_1}$ | Power output associated with the crossover duration | 
+
+$r=P_1/P_2$, $W'_1=P_1\tau_1$, and $W'_2=P_2\tau_2$.
+
+
 <h3>Requirements</h3>
 
 All code for model fitting and visualisations was written using Python (version 3.12). The following libraries were used: matplotlib (3.10.3), numpy (2.3.5), pandas (2.3.3), pathlib (1.0.1), scipy (1.16.3), and seaborn (0.13.2).
