@@ -12,15 +12,30 @@ output_excel = r"output.xlsx"
 residual_excel = r"residuals.xlsx"
 
 
-
 def threep_model(x, t):
 
-    Pan1 = x[0]
-    tau1 = x[1]
+    """
+    Three-parameter power-duration model.
+    - Morton's model in reparametrized form.
+    
+    ---------
+    x : array-like
+        Parameter vector [P_an, tau, CP].
+    t : array-like
+        Duration.
+
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
+
+    P_an = x[0]
+    tau = x[1]
 
     CP = x[2]
 
-    return Pan1/(1+(t/tau1)) + CP
+    return P_an/(1+(t/tau)) + CP
 
 
 def residuals(x, t, y):
@@ -70,8 +85,8 @@ for subject in df.columns[1:]:
         residual_df[subject] = residual_values
 
 
-        Pan1 = x_opt[0]
-        tau1 = x_opt[1]
+        P_an = x_opt[0]
+        tau = x_opt[1]
 
         CP = x_opt[2]
 
@@ -104,8 +119,8 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "Pan": Pan1,
-            "tau": tau1,
+            "P_an": P_an,
+            "tau": tau,
             "CP": CP,
             "SE_Pan": se[0],
             "SE_tau": se[1],
@@ -123,12 +138,12 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "Pan",
+                "P_an",
                 "tau",
                 "CP",
             ],
             index=[
-                "Pan",
+                "P_an",
                 "tau",
                 "CP",
             ]
@@ -156,5 +171,4 @@ with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
 
 with pd.ExcelWriter(residual_excel, engine="openpyxl") as writer:
     residual_df.to_excel(writer, index=False)
-
-
+    
