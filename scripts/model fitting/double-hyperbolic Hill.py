@@ -84,11 +84,9 @@ for subject in df.columns[1:]:
 
     try:
 
-        x0_df = df_x0.loc[subject, ["P1", "tau1", "P2", "tau2"]].to_numpy(dtype=float)
-
+        x0_df = df_x0.loc[subject, ["P_1", "tau_1", "P_2", "tau_2"]].to_numpy(dtype=float)
 
         x0 = [x0_df[0], x0_df[1], x0_df[2], x0_df[3], 0.9, 2]   
-
 
         res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0, 0, 0, 0, 0, 0], [np.inf, np.inf, np.inf, np.inf, np.inf, np.inf]))
 
