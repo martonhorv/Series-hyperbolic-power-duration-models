@@ -14,19 +14,32 @@ residual_excel = r"residuals.xlsx"
 
 def double_Hill_model(x, t):
 
-    '''
-    Double-hyperbolic power-duration model with Hill coefficients'''
+    """
+    Double-hyperbolic power-duration model with Hill coefficients.
+    
+    ---------
+    x : array-like
+        Parameter vector [P_1, tau_1, P_2, tau_2, n_1, n_2].
+    t : array-like
+        Duration.
 
-    Pan1 = x[0]
-    tau1 = x[1]
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
 
-    Pan2 = x[2]
-    tau2 = tau1 + x[3]
+    P_1 = x[0]
+    tau_1 = x[1]
 
-    n1 = x[4]
-    n2 = x[5]
+    P_2 = x[2]
+    tau_2 = tau_1 + x[3]
 
-    return (Pan1/(1+(t/tau1)**n1)+Pan2/(1+(t/tau2)**n2))
+    n_1 = x[4]
+    n_2 = x[5]
+
+    return P_1/(1+(t/tau_1)**n_1) + P_2/(1+(t/tau_2)**n_2)
+
 
 
 def residuals(x, t, y):
@@ -48,7 +61,7 @@ time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 108
 residual_df = {"time": time_values}
 
 
-# double-hyperbolic fit results as input for initial parameter estimates
+# use double-hyperbolic fit results as input for initial parameter estimates
 df_x0 = pd.read_excel(r"double hyperbolic.xlsx")    
 
 subject_col = df_x0.columns[0]
@@ -89,14 +102,14 @@ for subject in df.columns[1:]:
         residual_df[subject] = residual_values
 
 
-        Pan1 = x_opt[0]
-        tau1 = x_opt[1]
+        P_1 = x_opt[0]
+        tau_1 = x_opt[1]
 
-        Pan2 = x_opt[2]
-        tau2 = tau1 + x_opt[3]
+        P_2 = x_opt[2]
+        tau_2 = tau_1 + x_opt[3]
 
-        n1 = x_opt[4]
-        n2 = x_opt[5]
+        n_1 = x_opt[4]
+        n_2 = x_opt[5]
 
         m = len(P_t)
         p = len(x_opt)
@@ -126,12 +139,12 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "P1": Pan1,
-            "tau1": tau1,
-            "P2": Pan2,
-            "tau2": tau2,
-            "n1": n1,
-            "n2": n2,
+            "P_1": P_1,
+            "tau_1": tau_1,
+            "P_2": P_2,
+            "tau_2": tau_2,
+            "n_1": n_1,
+            "n_2": n_2,
             "SE_P1": se[0],
             "SE_tau1": se[1],
             "SE_P2": se[2],
@@ -152,20 +165,20 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "n1",
-                "n2"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "n_1",
+                "n_2"
             ],
             index=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "n1",
-                "n2"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "n_1",
+                "n_2"
             ]
         )
 
@@ -181,8 +194,6 @@ summary_df = pd.DataFrame(summary_rows)
 
 
 residual_df = pd.DataFrame(residual_df)
-
-
 
 with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
     summary_df.to_excel(writer, index=False)
