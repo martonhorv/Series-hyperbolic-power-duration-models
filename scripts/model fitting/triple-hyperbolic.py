@@ -13,24 +13,34 @@ output_excel = r"output.xlsx"
 residual_excel = r"residuals.xlsx"
 
 
+
 def triple_hyperbolic_model(x, t):
 
-    '''
-    Triple-hyperbolic power-duration model
-    '''
+    """
+    Triple-hyperbolic power-duration model.
+    
+    ---------
+    x : array-like
+        Parameter vector [P_1, tau_1, P_2, tau_2, P_3, tau_3].
+    t : array-like
+        Duration.
 
-    Pan1 = np.exp(x[0])
-    tau1 = np.exp(x[1])
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
 
-    Pan2 = np.exp(x[2])
-    tau2 = tau1 + np.exp(x[3])
+    P_1 = np.exp(x[0])
+    tau_1 = np.exp(x[1])
 
-    Pan3 = np.exp(x[4])
-    tau3 = tau2 + np.exp(x[5])
+    P_2 = np.exp(x[2])
+    tau_2 = tau_1 + np.exp(x[3])
 
-    return (Pan1/(1+(t/tau1))+Pan2/(1+(t/tau2))+Pan3/(1+t/tau3))
+    P_3 = np.exp(x[4])
+    tau_3 = tau_2 + np.exp(x[5])
 
-
+    return P_1/(1+t/tau_1) + P_2/(1+t/tau_2) + P_3/(1+t/tau_3)
 
 def residuals(x, t, y):
     return triple_hyperbolic_model(x, t) - y
@@ -92,14 +102,14 @@ for subject in df.columns[1:]:
         residual_df[subject] = residual_values
 
 
-        Pan1 = np.exp(x_opt[0])
-        tau1 = np.exp(x_opt[1])
+        P_1 = np.exp(x_opt[0])
+        tau_1 = np.exp(x_opt[1])
 
-        Pan2 = np.exp(x_opt[2])
-        tau2 = tau1 + np.exp(x_opt[3])
+        P_2 = np.exp(x_opt[2])
+        tau_2 = tau_1 + np.exp(x_opt[3])
 
-        Pan3 = np.exp(x_opt[4])
-        tau3 = tau2 + np.exp(x_opt[5])
+        P_3 = np.exp(x_opt[4])
+        tau_3 = tau_2 + np.exp(x_opt[5])
 
         m = len(P_t)
         p = len(x_opt)
@@ -129,18 +139,18 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "P1": Pan1,
-            "tau1": tau1,
-            "P2": Pan2,
-            "tau2": tau2,
-            "P3": Pan3,
-            "tau3": tau3,
-            "SE_P1": Pan1 * se[0],
-            "SE_tau1": tau1 * se[1],
-            "SE_P2": Pan2 * se[2],
-            "SE_tau2": tau2 * se[3],
-            "SE_P3": Pan3 * se[4],
-            "SE_tau3": tau3 * se[5],
+            "P_1": P_1,
+            "tau_1": tau_1,
+            "P_2": P_2,
+            "tau_2": tau_2,
+            "P_3": P_3,
+            "tau_3": tau_3,
+            "SE_P1": P_1 * se[0],
+            "SE_tau1": tau_1 * se[1],
+            "SE_P2": P_2 * se[2],
+            "SE_tau2": tau_2 * se[3],
+            "SE_P3": P_3 * se[4],
+            "SE_tau3": tau_3 * se[5],
 
             "RMSE":RMSE,
             "MAE": MAE,
@@ -154,20 +164,20 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "P3",
-                "tau3"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3"
             ],
             index=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "P3",
-                "tau3"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3"
             ]
         )
 
