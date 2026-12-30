@@ -3,7 +3,7 @@ import pandas as pd
 from scipy.optimize import least_squares
 
 
-# DOUBLE HYPERBOLIC MODEL
+# 3-P MODEL
 
 # add paths
 input_excel =  r"mmp_profiles.xlsx"     
@@ -12,24 +12,34 @@ output_excel = r"output.xlsx"
 residual_excel = r"residuals.xlsx"
 
 
-def double_hyp_model(x, t):
+def threep_model(x, t):
 
-    '''
-    Double-hyperbolic power-duration model
-    '''
+    """
+    Three-parameter power-duration model.
+    - Morton's model in reparametrized form.
+    
+    ---------
+    x : array-like
+        Parameter vector [P_an, tau, CP].
+    t : array-like
+        Duration.
 
-    Pan1 = x[0]
-    tau1 = x[1]
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
 
-    Pan2 = x[2]
-    tau2 = tau1 + x[3]
+    P_an = x[0]
+    tau = x[1]
 
-    return (Pan1/(1+(t/tau1))+Pan2/(1+(t/tau2)))
+    CP = x[2]
+
+    return P_an/(1+(t/tau)) + CP
 
 
 def residuals(x, t, y):
-    return double_hyp_model(x, t) - y
-
+    return threep_model(x, t) - y
 
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
@@ -40,15 +50,16 @@ summary_rows = []
 correlation_sheets = {}
 
 
+# filter included durations 
 time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 10800]
+
+mask_t = t_all[t_all.isin(time_values)].index 
 
 
 residual_df = {"time": time_values}
 
 
-
 for subject in df.columns[1:]: 
-
 
     P_all = df[subject]
 
@@ -58,36 +69,33 @@ for subject in df.columns[1:]:
     P_t = P_all[mask_t]
 
     try:
-
         
-        x0 = [1000, 15, 400, 2000]
+        x0 = [1000, 15, 400]
 
-
-        res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0]*4, [np.inf]*4)) 
+        res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0, 0, 0], [np.inf]*3))
 
         x_opt = res.x
 
-        P_fit_t = double_hyp_model(x_opt, t)
+        P_fit_t = threep_model(x_opt, t)
 
         residual_values = np.full(len(time_values), np.nan)
 
-        residual_values = (P_fit_t-P_t)                                     
+        residual_values = (P_fit_t-P_t)                       
 
         residual_df[subject] = residual_values
 
 
-        Pan1 = x_opt[0]
-        tau1 = x_opt[1]
+        P_an = x_opt[0]
+        tau = x_opt[1]
 
-        Pan2 = x_opt[2]
-        tau2 = tau1 + x_opt[3]
+        CP = x_opt[2]
 
 
         m = len(P_t)
         p = len(x_opt)
 
 
-        sigma2 = np.sum(res.fun**2)/(m-p)
+        sigma2 = np.sum(res.fun**2)/(m-p)  
 
         J = res.jac
 
@@ -97,10 +105,10 @@ for subject in df.columns[1:]:
 
         cov = sigma2 * np.linalg.pinv(JTJ)
 
+
         se = np.sqrt(np.diag(cov))
 
         corr = cov / np.outer(se, se)
-
 
         RMSE = np.sqrt(np.mean((P_t-P_fit_t)**2))
         MAE = np.mean(np.abs(P_t - P_fit_t))
@@ -111,14 +119,12 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "P1": Pan1,
-            "tau1": tau1,
-            "P2": Pan2,
-            "tau2": tau2,
-            "SE_P1": se[0],
-            "SE_tau1": se[1],
-            "SE_P2": se[2],
-            "SE_tau2": se[3],
+            "P_an": P_an,
+            "tau": tau,
+            "CP": CP,
+            "SE_Pan": se[0],
+            "SE_tau": se[1],
+            "SE_CP": se[2],
 
             "RMSE":RMSE,
             "MAE": MAE,
@@ -132,22 +138,19 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2"
+                "P_an",
+                "tau",
+                "CP",
             ],
             index=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2"
+                "P_an",
+                "tau",
+                "CP",
             ]
         )
 
         correlation_sheets[subject] = corr_df
 
-    
     except Exception as e:
         print(f"Failed: {subject}")
         print(e)
@@ -168,3 +171,4 @@ with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
 
 with pd.ExcelWriter(residual_excel, engine="openpyxl") as writer:
     residual_df.to_excel(writer, index=False)
+    

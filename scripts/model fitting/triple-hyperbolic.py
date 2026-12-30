@@ -3,7 +3,8 @@ import pandas as pd
 from scipy.optimize import least_squares
 
 
-# Three-parameter model with Hill coefficient
+
+# TRIPLE HYPERBOLIC MODEL
 
 # add paths
 input_excel =  r"mmp_profiles.xlsx"     
@@ -12,24 +13,37 @@ output_excel = r"output.xlsx"
 residual_excel = r"residuals.xlsx"
 
 
-def threep_hill_model(x, t):
 
-    '''
-    Three-parameter model with Hill coefficient
-    '''
+def triple_hyperbolic_model(x, t):
 
-    Pan1 = x[0]
-    tau1 = x[1]
+    """
+    Triple-hyperbolic power-duration model.
+    
+    ---------
+    x : array-like
+        Parameter vector [P_1, tau_1, P_2, tau_2, P_3, tau_3].
+    t : array-like
+        Duration.
 
-    CP = x[2]
-    n = x[3]
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
 
-    return Pan1/(1+(t/tau1)**n) + CP
+    P_1 = np.exp(x[0])
+    tau_1 = np.exp(x[1])
 
+    P_2 = np.exp(x[2])
+    tau_2 = tau_1 + np.exp(x[3])
 
+    P_3 = np.exp(x[4])
+    tau_3 = tau_2 + np.exp(x[5])
+
+    return P_1/(1+t/tau_1) + P_2/(1+t/tau_2) + P_3/(1+t/tau_3)
 
 def residuals(x, t, y):
-    return threep_hill_model(x, t) - y
+    return triple_hyperbolic_model(x, t) - y
 
 
 
@@ -37,50 +51,65 @@ df = pd.read_excel(input_excel, sheet_name=sheet_name)
 
 t_all = df["time"]
 
-
 summary_rows = []
 correlation_sheets = {}
 
 
-# filter included durations
 time_values = [1, 2, 4, 7, 14, 28, 56, 112, 225, 450, 900, 1800, 3600, 7200, 10800]
 
 
+
 residual_df = {"time": time_values}
+
+
+# double-hyperbolic fit results as input for initial parameter estimates
+df_x0 = pd.read_excel(r"double hyperbolic.xlsx")
+
+subject_col = df_x0.columns[0]
+
+df_x0 = df_x0.set_index(subject_col)
+
 
 
 for subject in df.columns[1:]: 
 
     P_all = df[subject]
 
-    mask_t = t_all[t_all.isin(time_values)].index  
+    mask_t = t_all[t_all.isin(time_values)].index   
+
 
     t = t_all[mask_t]
     P_t = P_all[mask_t]
 
-    try:
-        
-        x0 = [1000, 15, 400, .8]
 
-        res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0, 0, 0, 0], [np.inf, np.inf, np.inf, np.inf]))
+    try:
+
+        x0_df = df_x0.loc[subject, ["P_1", "tau_1", "P_2", "tau_2"]].to_numpy(dtype=float)
+
+
+        x0 = np.log([x0_df[0], x0_df[1], x0_df[2], x0_df[3], 100, 20000]) 
+
+
+        res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0, 0, 0, 0, 0, 0], [np.inf, np.inf, np.inf, np.inf, np.inf, np.inf]))
 
         x_opt = res.x
 
-        P_fit_t = threep_hill_model(x_opt, t)
+        P_fit_t = triple_hyperbolic_model(x_opt, t)
 
         residual_values = np.full(len(time_values), np.nan)
-
-        residual_values = (P_fit_t-P_t)     
+        residual_values = (P_fit_t-P_t)                    
 
         residual_df[subject] = residual_values
 
 
-        Pan1 = x_opt[0]
-        tau1 = x_opt[1]
+        P_1 = np.exp(x_opt[0])
+        tau_1 = np.exp(x_opt[1])
 
-        CP = x_opt[2]
-        n = x_opt[3]
+        P_2 = np.exp(x_opt[2])
+        tau_2 = tau_1 + np.exp(x_opt[3])
 
+        P_3 = np.exp(x_opt[4])
+        tau_3 = tau_2 + np.exp(x_opt[5])
 
         m = len(P_t)
         p = len(x_opt)
@@ -110,20 +139,24 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "Pan": Pan1,
-            "tau": tau1,
-            "CP": CP,
-            "n": n,
-            "SE_Pan": se[0],
-            "SE_tau": se[1],
-            "SE_CP": se[2],
-            "SE_n": se[3],
+            "P_1": P_1,
+            "tau_1": tau_1,
+            "P_2": P_2,
+            "tau_2": tau_2,
+            "P_3": P_3,
+            "tau_3": tau_3,
+            "SE_P1": P_1 * se[0],
+            "SE_tau1": tau_1 * se[1],
+            "SE_P2": P_2 * se[2],
+            "SE_tau2": tau_2 * se[3],
+            "SE_P3": P_3 * se[4],
+            "SE_tau3": tau_3 * se[5],
 
             "RMSE":RMSE,
             "MAE": MAE,
             "RMSRE": RMSRE,
             "MARE": MARE,
-
+            
             "Rank": rank,
             "Max correlation":np.max(np.abs(corr[np.triu_indices(p,1)])),
         })
@@ -131,22 +164,26 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "Pan",
-                "tau",
-                "CP",
-                "n"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3"
             ],
             index=[
-                "Pan",
-                "tau",
-                "CP",
-                "n"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3"
             ]
         )
 
         correlation_sheets[subject] = corr_df
-    
 
+    
     except Exception as e:
         print(f"Failed: {subject}")
         print(e)
@@ -156,7 +193,6 @@ summary_df = pd.DataFrame(summary_rows)
 
 
 residual_df = pd.DataFrame(residual_df)
-
 
 with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
     summary_df.to_excel(writer, index=False)
