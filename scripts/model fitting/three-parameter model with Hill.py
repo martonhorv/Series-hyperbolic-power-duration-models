@@ -12,20 +12,30 @@ output_excel = r"output.xlsx"
 residual_excel = r"residuals.xlsx"
 
 
+
 def threep_hill_model(x, t):
+    """
+    Three-parameter model with Hill coefficient.
 
-    '''
-    Three-parameter model with Hill coefficient
-    '''
+    ---------
+    x : array-like
+        Parameter vector [P_an, tau, CP, n].
+    t : array-like
+        Duration.
 
-    Pan1 = x[0]
-    tau1 = x[1]
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
+
+    P_an = x[0]
+    tau = x[1]
 
     CP = x[2]
     n = x[3]
 
-    return Pan1/(1+(t/tau1)**n) + CP
-
+    return P_an/(1+(t/tau)**n) + CP
 
 
 def residuals(x, t, y):
@@ -75,8 +85,8 @@ for subject in df.columns[1:]:
         residual_df[subject] = residual_values
 
 
-        Pan1 = x_opt[0]
-        tau1 = x_opt[1]
+        P_an = x_opt[0]
+        tau = x_opt[1]
 
         CP = x_opt[2]
         n = x_opt[3]
@@ -110,8 +120,8 @@ for subject in df.columns[1:]:
         summary_rows.append({
             "Subject": subject,
             "1-s power": max(P_t),
-            "Pan": Pan1,
-            "tau": tau1,
+            "P_an": P_an,
+            "tau": tau,
             "CP": CP,
             "n": n,
             "SE_Pan": se[0],
@@ -131,13 +141,13 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "Pan",
+                "P_an",
                 "tau",
                 "CP",
                 "n"
             ],
             index=[
-                "Pan",
+                "P_an",
                 "tau",
                 "CP",
                 "n"
