@@ -14,30 +14,40 @@ residual_excel = r"residuals.xlsx"
 
 def triple_Hill_model(x, t):
 
-    '''
-    Triple-hyperbolic power-duration model with Hill coefficients
-    '''
-
-    Pan1 = np.exp(x[0])
-    tau1 = np.exp(x[1])
-
-    Pan2 = np.exp(x[2])
-    tau2 = tau1 + np.exp(x[3])
-
-    Pan3 = np.exp(x[4])
-    tau3 = tau2 + np.exp(x[5])
-
-    n1 = np.exp(x[6])
-    n2 = np.exp(x[7])
-
-    n3 = np.exp(x[8])
+    """
+    Triple-hyperbolic power-duration model with Hill coefficients.
     
-    return Pan1/(1+(t/tau1)**n1) + Pan2/(1+(t/tau2)**n2) + Pan3/(1+(t/tau3)**n3)
+    ---------
+    x : array-like
+        Parameter vector [P_1, tau_1, P_2, tau_2, P_3, tau_3, n_1, n_2, n_3].
+    t : array-like
+        Duration.
+
+    Returns
+    -------
+    array-like
+        Predicted power.
+    """
+
+    P_1 = np.exp(x[0])
+    tau_1 = np.exp(x[1])
+
+    P_2 = np.exp(x[2])
+    tau_2 = tau_1 + np.exp(x[3])
+
+    P_3 = np.exp(x[4])
+    tau_3 = tau_2 + np.exp(x[5])
+
+    n_1 = np.exp(x[6])
+    n_2 = np.exp(x[7])
+
+    n_3 = np.exp(x[8])
+    
+    return P_1/(1+(t/tau_1)**n_1) + P_2/(1+(t/tau_2)**n_2) + P_3/(1+(t/tau_3)**n_3)
 
 
 def residuals(x, t, y):
     return triple_Hill_model(x, t) - y
-
 
 
 df = pd.read_excel(input_excel, sheet_name=sheet_name)
@@ -67,7 +77,6 @@ for subject in df.columns[1:]:
 
     P_all = df[subject]
 
-
     mask_t = t_all[t_all.isin(time_values)].index  
 
     t = t_all[mask_t]
@@ -75,12 +84,9 @@ for subject in df.columns[1:]:
 
     try:
 
-
-        x0_df = df_x0.loc[subject, ["P1", "tau1", "P2", "tau2"]].to_numpy(dtype=float)
-
+        x0_df = df_x0.loc[subject, ["P_1", "tau_1", "P_2", "tau_2"]].to_numpy(dtype=float)
 
         x0 = np.log([x0_df[0], x0_df[1], x0_df[2], x0_df[3], 100, 20000, 0.1, 2, 4]) 
-
 
         res = least_squares(residuals, x0=x0, args=(t, P_t), method="trf", loss="linear", verbose=0, bounds=([0, 0, 0, 0, 0, 0, -10, -10, -10], [np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf, np.inf]))
 
@@ -95,19 +101,18 @@ for subject in df.columns[1:]:
         residual_df[subject] = residual_values
 
 
-        Pan1 = np.exp(x_opt[0])
-        tau1 = np.exp(x_opt[1])
+        P_1 = np.exp(x_opt[0])
+        tau_1 = np.exp(x_opt[1])
 
-        Pan2 = np.exp(x_opt[2])
-        tau2 = tau1 + np.exp(x_opt[3])
+        P_2 = np.exp(x_opt[2])
+        tau_2 = tau_1 + np.exp(x_opt[3])
 
-        Pan3 = np.exp(x_opt[4])
-        tau3 = tau2 + np.exp(x_opt[5])
+        P_3 = np.exp(x_opt[4])
+        tau_3 = tau_2 + np.exp(x_opt[5])
 
-        n1 = np.exp(x_opt[6])
-        n2 = np.exp(x_opt[7])
-
-        n3 = np.exp(x_opt[8])
+        n_1 = np.exp(x_opt[6])
+        n_2 = np.exp(x_opt[7])
+        n_3 = np.exp(x_opt[8])
 
 
         m = len(P_t)
@@ -139,24 +144,24 @@ for subject in df.columns[1:]:
         MARE = np.mean(np.abs((P_t - P_fit_t) / P_t))
 
         summary_rows.append({
-            "Subject":subject,
+            "Subject": subject,
             "1-s power": max(P_t),
-            "P1":Pan1,
-            "tau1":tau1,
-            "P2":Pan2,
-            "tau2":tau2,
-            "P3":Pan3,
-            "tau3":tau3,
-            "n1": n1,
-            "n2": n2,
-            "n3": n3,
+            "P_1":P_1,
+            "tau_1":tau_1,
+            "P_2": P_2,
+            "tau_2":tau_2,
+            "P_3": P_3,
+            "tau_3":tau_3,
+            "n_1": n_1,
+            "n_2": n_2,
+            "n_3": n_3,
 
-            "SE_P1": Pan1 * se[0],
-            "SE_tau1": tau1 * se[1],
-            "SE_P2": Pan2 * se[2],
-            "SE_tau2": tau2 * se[3],
-            "SE_P3": Pan3 * se[4],
-            "SE_tau3": tau3 * se[5],
+            "SE_P1": P_1 * se[0],
+            "SE_tau1": tau_1 * se[1],
+            "SE_P2": P_2 * se[2],
+            "SE_tau2": tau_2 * se[3],
+            "SE_P3": P_3 * se[4],
+            "SE_tau3": tau_3 * se[5],
 
             "RMSE":RMSE,
             "MAE": MAE,
@@ -169,26 +174,26 @@ for subject in df.columns[1:]:
         corr_df = pd.DataFrame(
             corr,
             columns=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "P3",
-                "tau3",
-                "n1",
-                "n2",
-                "n3"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3",
+                "n_1",
+                "n_2",
+                "n_3"
             ],
             index=[
-                "P1",
-                "tau1",
-                "P2",
-                "tau2",
-                "P3",
-                "tau3",
-                "n1",
-                "n2",
-                "n3"
+                "P_1",
+                "tau_1",
+                "P_2",
+                "tau_2",
+                "P_3",
+                "tau_3",
+                "n_1",
+                "n_2",
+                "n_3"
             ]
         )
 
@@ -203,7 +208,6 @@ for subject in df.columns[1:]:
 summary_df = pd.DataFrame(summary_rows)
 
 residual_df = pd.DataFrame(residual_df)
-
 
 
 with pd.ExcelWriter(output_excel, engine="openpyxl") as writer:
