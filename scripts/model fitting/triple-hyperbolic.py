@@ -84,7 +84,7 @@ for subject in df.columns[1:]:
 
     try:
 
-        x0_df = df_x0.loc[subject, ["P1", "tau1", "P2", "tau2"]].to_numpy(dtype=float)
+        x0_df = df_x0.loc[subject, ["P_1", "tau_1", "P_2", "tau_2"]].to_numpy(dtype=float)
 
 
         x0 = np.log([x0_df[0], x0_df[1], x0_df[2], x0_df[3], 100, 20000]) 
